@@ -141,8 +141,32 @@ body {
   border-radius: var(--radius-img);
 }
 
-.profile-img-wrapper:hover .flip-card-inner {
-  transform: rotateY(180deg);
+.profile-img-wrapper.flipped .flip-card-inner {
+  transform: rotateY(180deg) !important;
+}
+
+.profile-img-wrapper.unflipped .flip-card-inner {
+  transform: rotateY(0deg) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-img-wrapper:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+/* Flip Hint Badge (Displayed ON MOBILE ONLY) */
+.flip-hint-badge {
+  display: none;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.68rem;
+  font-weight: 400;
+  z-index: 4;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.02em;
 }
 
 .flip-card-front,
@@ -234,6 +258,7 @@ body {
   margin: 0;
   opacity: 0.9;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  color: #ffffff !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -317,6 +342,13 @@ body {
 /* --------------------------------------------------------------------------
    Responsive Layout & Spacing Tweaks
    -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .flip-hint-badge {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
 @media (max-width: 576px) {
   :root {
     --card-padding-desktop: var(--card-padding-mobile);
