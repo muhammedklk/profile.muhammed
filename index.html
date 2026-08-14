@@ -29,51 +29,6 @@
 </head>
 <body>
 
-  <!-- Top Marquee Banner -->
-  <header class="marquee-header overflow-hidden" id="marqueeBanner">
-    <div class="marquee-track">
-      <div class="marquee-content">
-        <span>UI/UX Designer</span> <span class="divider">|</span> 
-        <span>Front end Developer</span> <span class="divider">|</span> 
-        <span>UI/UX Designer</span> <span class="divider">|</span> 
-        <span>Front end Developer</span> <span class="divider">|</span> 
-        <span>UI/UX Designer</span> <span class="divider">|</span> 
-        <span>Front end Developer</span> <span class="divider">|</span> 
-        <span>UI/UX Designer</span> <span class="divider">|</span> 
-        <span>Front end Developer</span> <span class="divider">|</span> 
-      </div>
-      <div class="marquee-content" aria-hidden="true">
-        <span>UI/UX Designer</span> <span class="divider">|</span> 
-        <span>Front end Developer</span> <span class="divider">|</span> 
-        <span>UI/UX Designer</span> <span class="divider">|</span> 
-        <span>Front end Developer</span> <span class="divider">|</span> 
-        <span>UI/UX Designer</span> <span class="divider">|</span> 
-        <span>Front end Developer</span> <span class="divider">|</span> 
-        <span>UI/UX Designer</span> <span class="divider">|</span> 
-        <span>Front end Developer</span> <span class="divider">|</span> 
-      </div>
-      <div class="marquee-content" aria-hidden="true">
-        <span>UI/UX Designer</span> <span class="divider">|</span> 
-        <span>Front end Developer</span> <span class="divider">|</span> 
-        <span>UI/UX Designer</span> <span class="divider">|</span> 
-        <span>Front end Developer</span> <span class="divider">|</span> 
-        <span>UI/UX Designer</span> <span class="divider">|</span> 
-        <span>Front end Developer</span> <span class="divider">|</span> 
-        <span>UI/UX Designer</span> <span class="divider">|</span> 
-        <span>Front end Developer</span> <span class="divider">|</span> 
-      </div>
-      <div class="marquee-content" aria-hidden="true">
-        <span>UI/UX Designer</span> <span class="divider">|</span> 
-        <span>Front end Developer</span> <span class="divider">|</span> 
-        <span>UI/UX Designer</span> <span class="divider">|</span> 
-        <span>Front end Developer</span> <span class="divider">|</span> 
-        <span>UI/UX Designer</span> <span class="divider">|</span> 
-        <span>Front end Developer</span> <span class="divider">|</span> 
-        <span>UI/UX Designer</span> <span class="divider">|</span> 
-        <span>Front end Developer</span> <span class="divider">|</span> 
-      </div>
-    </div>
-  </header>
   <!-- Main Profile Card Container using Bootstrap Grid -->
   <main class="main-wrapper d-flex align-items-center justify-content-center" id="mainContent">
     <div class="container">
@@ -83,22 +38,29 @@
           
           <div class="profile-card">
             
-            <!-- Profile Image Container with Glass Badge & Hover QR Code -->
-            <div class="profile-img-wrapper position-relative overflow-hidden">
-              <img src="assets/profile-img.jpg" alt="Muhammed K Portrait" class="img-fluid w-100 profile-photo">
-              
-              <!-- Glassmorphism Floating Pill Badge -->
-              <div class="glass-badge position-absolute start-50 translate-middle-x text-center">
-                <h1 class="h5 fw-semibold text-white name-heading">Muhammed K</h1>
-                <p class="role-subtext text-white-50">UI/UX Designer | Front end Developer</p>
-              </div>
-
-              <!-- Hover QR Code Overlay -->
-              <div class="qr-overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center text-center p-3">
-                <div class="qr-card p-3 rounded-4 bg-white shadow d-flex flex-column align-items-center">
-                  <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=BEGIN%3AVCARD%0AVERSION%3A3.0%0AN%3AK%3BMuhammed%0AFN%3AMuhammed%20K%0ATITLE%3AUI%2FUX%20Designer%20%26%20Front%20end%20Developer%0AEMAIL%3Amuhammedklkm%40gmail.com%0AURL%3Ahttps%3A%2F%2Fmuhammedfolio.vercel.app%0AEND%3AVCARD" alt="Muhammed K vCard QR Code" class="qr-code-img img-fluid rounded-3 mb-2">
-                  <span class="qr-label text-dark fw-medium mb-0"><i class="bi bi-qr-code-scan me-1"></i> Scan for Contact & Portfolio</span>
+            <!-- Profile Image Container with 3D Flip Card -->
+            <div class="profile-img-wrapper position-relative">
+              <div class="flip-card-inner">
+                
+                <!-- Front Side: Portrait Photo & Glass Badge -->
+                <div class="flip-card-front position-relative rounded-4 overflow-hidden">
+                  <img src="assets/profile-img.jpg" alt="Muhammed K Portrait" class="img-fluid w-100 profile-photo">
+                  
+                  <!-- Glassmorphism Floating Pill Badge -->
+                  <div class="glass-badge position-absolute start-50 translate-middle-x text-center">
+                    <h1 class="h5 fw-semibold text-white name-heading">Muhammed K</h1>
+                    <p class="role-subtext text-white-50">UI/UX Designer | Front end Developer</p>
+                  </div>
                 </div>
+
+                <!-- Back Side: QR Code -->
+                <div class="flip-card-back position-absolute top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center text-center p-3 rounded-4">
+                  <div class="qr-card p-3 rounded-4 bg-white d-flex flex-column align-items-center">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=BEGIN%3AVCARD%0AVERSION%3A3.0%0AN%3AK%3BMuhammed%0AFN%3AMuhammed%20K%0ATITLE%3AUI%2FUX%20Designer%20%26%20Front%20end%20Developer%0AEMAIL%3Amuhammedklkm%40gmail.com%0AURL%3Ahttps%3A%2F%2Fmuhammedfolio.vercel.app%0AEND%3AVCARD" alt="Muhammed K vCard QR Code" class="qr-code-img img-fluid rounded-3 mb-2">
+                    <span class="qr-label text-dark fw-medium mb-0"><i class="bi bi-qr-code-scan me-1"></i> Scan for Contact & Portfolio</span>
+                  </div>
+                </div>
+
               </div>
             </div>
 
@@ -109,11 +71,8 @@
                 <i class="bi bi-arrow-right link-icon"></i>
               </a>
 
-              <a href="javascript:void(0)" id="link-behance" class="menu-link-item d-flex justify-content-between align-items-center border-bottom text-decoration-none position-relative" title="Coming Soon">
-                <div class="d-flex align-items-center">
-                  <span class="link-label">Behance</span>
-                  <span class="badge rounded-pill bg-secondary-subtle text-secondary ms-2 small fw-normal badge-coming-soon">Coming Soon</span>
-                </div>
+              <a href="assets/Muhammed_K_CV-.pdf" download="Muhammed_K_CV.pdf" target="_blank" id="link-cv" class="menu-link-item d-flex justify-content-between align-items-center border-bottom text-decoration-none">
+                <span class="link-label">Download CV</span>
                 <i class="bi bi-arrow-right link-icon"></i>
               </a>
 
@@ -134,8 +93,8 @@
                 muhammedklkm@gmail.com
               </a>
               <div class="social-group d-flex fs-6">
-                <a href="https://www.linkedin.com/in/kmuhammed/" target="_blank" rel="noopener noreferrer" id="social-linkedin" aria-label="LinkedIn Profile" class="social-icon text-muted">
-                  <i class="bi bi-linkedin"></i>
+                <a href="javascript:void(0)" id="social-behance" aria-label="Behance Profile" title="Behance - Coming Soon" class="social-icon text-muted">
+                  <i class="bi bi-behance"></i>
                 </a>
                 <a href="https://www.instagram.com/___muhammedk/" target="_blank" rel="noopener noreferrer" id="social-instagram" aria-label="Instagram Profile" class="social-icon text-muted">
                   <i class="bi bi-instagram"></i>
