@@ -162,6 +162,55 @@ body {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
 }
 
+.profile-img-wrapper:hover .glass-badge {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Hover QR Code Overlay
+   -------------------------------------------------------------------------- */
+.qr-overlay {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  z-index: 5;
+  border-radius: var(--radius-img);
+}
+
+.profile-img-wrapper:hover .qr-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.qr-card {
+  background: #ffffff;
+  padding: 1.1rem;
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  transform: scale(0.9);
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.profile-img-wrapper:hover .qr-card {
+  transform: scale(1);
+}
+
+.qr-code-img {
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+}
+
+.qr-label {
+  font-size: 0.73rem;
+  color: #1a1a1a;
+  letter-spacing: -0.01em;
+}
+
 .name-heading {
   font-size: 1.15rem;
   letter-spacing: -0.01em;
