@@ -1,12 +1,50 @@
 /* ==========================================================================
-   Profile Card Custom Styles
+   Profile Card Design System & Custom Tokens
    ========================================================================== */
 
-/* Global Settings & Typography */
+:root {
+  /* Spacing Tokens */
+  --spacing-xs: 0.25rem;  /* 4px */
+  --spacing-sm: 0.5rem;   /* 8px */
+  --spacing-md: 1rem;     /* 16px */
+  --spacing-lg: 1.5rem;   /* 24px */
+  --spacing-xl: 2rem;     /* 32px */
+  --spacing-2xl: 3rem;    /* 48px */
+  
+  /* Component Specific Spacing Variables */
+  --header-padding-y: 1rem;
+  --wrapper-padding-y: 2.5rem;
+  --card-padding-desktop: 1.5rem;
+  --card-padding-mobile: 1rem;
+  --img-margin-bottom: 1.5rem;
+  --badge-padding-x: 1.5rem;
+  --badge-padding-y: 0.5rem;
+  --badge-bottom-offset: 16px;
+  --menu-margin-bottom: 1.5rem;
+  --menu-item-padding-y: 1rem;
+  --footer-padding-top: 0.5rem;
+  --footer-padding-bottom: 1.25rem;
+  --social-gap: 1rem;
+  
+  /* Border Radius Tokens */
+  --radius-card: 24px;
+  --radius-img: 20px;
+  --radius-badge: 50px;
+
+  /* Color Palette */
+  --color-bg: #ffffff;
+  --color-text-main: #1a1a1a;
+  --color-marquee-text: #000000;
+  --color-border-light: #f1f1f1;
+  --color-text-muted: #555555;
+  --color-link-hover: #000000;
+}
+
+/* Global Reset & Typography */
 body {
   font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: #ffffff;
-  color: #1a1a1a;
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
   min-height: 100vh;
   margin: 0;
   padding: 0;
@@ -18,6 +56,7 @@ body {
    -------------------------------------------------------------------------- */
 .marquee-header {
   background-color: transparent;
+  padding: var(--header-padding-y) 0;
   user-select: none;
   width: 100%;
   overflow: hidden;
@@ -43,13 +82,13 @@ body {
   flex-shrink: 0;
   font-size: 0.95rem;
   letter-spacing: -0.01em;
-  color: #000000;
+  color: var(--color-marquee-text);
   font-weight: 500;
 }
 
 .marquee-content span.divider {
   margin: 0 0.75rem;
-  color: #000000;
+  color: var(--color-marquee-text);
   opacity: 0.4;
 }
 
@@ -67,20 +106,33 @@ body {
    -------------------------------------------------------------------------- */
 .main-wrapper {
   min-height: calc(100vh - 60px);
+  padding: var(--wrapper-padding-y) 0;
 }
 
+.profile-card {
+  border: 1px solid #efefef;
+  background-color: #ffffff;
+  padding: var(--card-padding-desktop);
+  border-radius: var(--radius-card);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.06) !important;
+}
 
 /* --------------------------------------------------------------------------
    Profile Image & Floating Glassmorphism Badge
    -------------------------------------------------------------------------- */
 .profile-img-wrapper {
   background-color: #e0f2fe;
-  border-radius: 20px !important;
+  border-radius: var(--radius-img) !important;
+  margin-bottom: var(--img-margin-bottom);
   overflow: hidden;
 }
 
 .profile-photo {
-  border-radius: 20px;
+  border-radius: var(--radius-img);
   display: block;
   object-fit: cover;
   transition: transform 0.4s ease;
@@ -92,8 +144,10 @@ body {
 
 /* Glassmorphism Floating Pill Badge */
 .glass-badge {
-  bottom: 16px;
+  bottom: var(--badge-bottom-offset);
   width: 85%;
+  padding: var(--badge-padding-y) var(--badge-padding-x);
+  border-radius: var(--radius-badge);
   background: rgba(255, 255, 255, 0.22);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -111,12 +165,14 @@ body {
 .name-heading {
   font-size: 1.15rem;
   letter-spacing: -0.01em;
+  margin: 0;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 
 .role-subtext {
   font-size: 0.68rem;
   letter-spacing: 0.02em;
+  margin: 0;
   opacity: 0.9;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
@@ -127,18 +183,25 @@ body {
 .links-menu {
   display: flex;
   flex-direction: column;
+  margin-bottom: var(--menu-margin-bottom);
 }
 
 .menu-link-item {
-  color: #1e1e1e;
-  border-color: #f1f1f1 !important;
-  transition: color 0.25s ease, padding 0.25s ease;
+  color: var(--color-text-main);
+  padding: var(--menu-item-padding-y) 0;
+  border-color: var(--color-border-light) !important;
+  transition: color 0.25s ease, padding-left 0.25s ease;
 }
 
 .link-label {
   font-size: 1.25rem;
   font-weight: 500;
   letter-spacing: -0.01em;
+}
+
+.badge-coming-soon {
+  font-size: 0.68rem;
+  padding: 0.25em 0.6em;
 }
 
 .link-icon {
@@ -148,13 +211,13 @@ body {
 }
 
 .menu-link-item:hover {
-  color: #000000;
-  padding-left: 4px;
+  color: var(--color-link-hover);
+  padding-left: 6px;
 }
 
 .menu-link-item:hover .link-icon {
   transform: translateX(6px);
-  color: #000000;
+  color: var(--color-link-hover);
 }
 
 /* --------------------------------------------------------------------------
@@ -162,35 +225,52 @@ body {
    -------------------------------------------------------------------------- */
 .card-footer-bar {
   border-top: 1px solid transparent;
-  padding-bottom: 20px;
+  padding-top: var(--footer-padding-top);
+  padding-bottom: var(--footer-padding-bottom);
 }
 
 .email-link {
   font-size: 0.82rem;
   font-weight: 400;
   letter-spacing: 0.01em;
-  color: #555555 !important;
+  color: var(--color-text-muted) !important;
   transition: color 0.2s ease;
 }
 
 .email-link:hover {
-  color: #000000 !important;
+  color: var(--color-link-hover) !important;
+}
+
+.social-group {
+  gap: var(--social-gap);
 }
 
 .social-icon {
-  color: #555555 !important;
+  color: var(--color-text-muted) !important;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .social-icon:hover {
-  color: #000000 !important;
+  color: var(--color-link-hover) !important;
   transform: translateY(-2px);
 }
 
 /* --------------------------------------------------------------------------
-   Responsive Tweaks
+   Responsive Layout & Spacing Tweaks
    -------------------------------------------------------------------------- */
 @media (max-width: 576px) {
+  :root {
+    --card-padding-desktop: var(--card-padding-mobile);
+    --badge-padding-x: 1rem;
+    --badge-padding-y: 0.4rem;
+    --badge-bottom-offset: 12px;
+    --menu-item-padding-y: 0.85rem;
+  }
+
+  .profile-card {
+    padding: var(--card-padding-mobile);
+  }
+
   .link-label {
     font-size: 1.1rem;
   }
@@ -204,9 +284,7 @@ body {
   }
 
   .glass-badge {
-    bottom: 12px;
+    bottom: var(--badge-bottom-offset);
     width: 90%;
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
   }
 }
